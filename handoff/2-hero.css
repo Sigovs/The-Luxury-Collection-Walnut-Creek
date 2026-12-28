@@ -1,0 +1,156 @@
+/* Hero: every slide the same height, brand logos on the image and above the fold */
+@media (min-width: 769px) {
+    .banner-section {
+        --hero-top: 0px;
+        --hero-h: max(420px, min(calc(100vh - var(--hero-top)), 66.67vw));
+        min-height: 0 !important;
+    }
+    @supports (height: 100svh) {
+        .banner-section { --hero-h: max(420px, min(calc(100svh - var(--hero-top)), 66.67vw)); }
+    }
+    .banner-section .slider .home-slider .item {
+        position: relative;
+        height: var(--hero-h);
+        overflow: hidden;
+    }
+    .banner-section .slider .home-slider .item .slide-image,
+    .banner-section .slider .home-slider .item .banner-slider-img {
+        display: block;
+        width: 100%;
+        height: var(--hero-h);
+        object-fit: cover;
+        object-position: var(--focus, 50% 50%);
+    }
+    /* keeps the heading and the white logos readable on light slides */
+    .banner-section .slider .home-slider .item::after {
+        content: "";
+        position: absolute;
+        inset: auto 0 0 0;
+        height: 40%;
+        background: linear-gradient(to top, rgba(10, 12, 16, .75), rgba(10, 12, 16, .5) 35%, rgba(10, 12, 16, 0));
+        pointer-events: none;
+    }
+    /* menu sits on the image above 1080px */
+    .banner-section .slider .home-slider .item::before {
+        content: "";
+        position: absolute;
+        inset: 0 0 auto 0;
+        z-index: 1;
+        height: 150px;
+        background: linear-gradient(to bottom, rgba(10, 12, 16, .78), rgba(10, 12, 16, .6) 50%, rgba(10, 12, 16, 0));
+        pointer-events: none;
+    }
+    .banner-section .slider .home-slider .banner-alignment {
+        top: auto;
+        bottom: 156px;
+        height: auto;
+        overflow: visible;
+        z-index: 1;
+    }
+    .banner-section .brands-section { bottom: 28px; }
+    .banner-section .brands-section ul { flex-flow: nowrap; }
+}
+@media (min-width: 769px) and (max-width: 1080px) {
+    .banner-section { --hero-top: 89px; }
+    .banner-section .slider .home-slider .item::before { display: none; }
+    .banner-section .home-slider.owl-theme .owl-nav button.owl-prev,
+    .banner-section .home-slider.owl-theme .owl-nav button.owl-next { top: 34% !important; }
+}
+@media (min-width: 769px) and (max-width: 1000px) {
+    .banner-section .slider .home-slider .banner-alignment.lamborghini-slide .banner-content h2 { font-size: 20px; }
+}
+@media (max-width: 768px) {
+    .banner-section .slider .home-slider .item .slide-image,
+    .banner-section .slider .home-slider .item .banner-slider-img {
+        display: block;
+        aspect-ratio: 16 / 9;
+        height: auto;
+        object-fit: cover;
+        object-position: var(--focus, 50% 50%);
+    }
+}
+/* phones: one row on the dark ground, the car stays clear */
+@media (max-width: 767px) {
+    .banner-section .slider .home-slider .banner-alignment.lamborghini-slide { height: 100%; padding-bottom: 8px; }
+    .banner-section .slider .home-slider .banner-alignment.lamborghini-slide .row { width: 100%; margin: 0; }
+    .banner-section .slider .home-slider .banner-alignment.lamborghini-slide .col-12 { padding: 0; }
+    .banner-section .slider .home-slider .banner-alignment.lamborghini-slide .banner-content { flex-flow: row; gap: 12px; }
+    .banner-section .slider .home-slider .banner-alignment.lamborghini-slide .section-heading { margin: 0; padding: 0; text-align: left; }
+    .banner-section .slider .home-slider .banner-alignment.lamborghini-slide .section-heading img { display: none; }
+    .banner-section .slider .home-slider .banner-alignment.lamborghini-slide .banner-content h2 { font-size: 15px; line-height: 1.25; margin: 0; white-space: nowrap; }
+    .banner-section .slider .home-slider .banner-alignment.lamborghini-slide .banner-content h2 span { display: block; }
+    .banner-section .slider .home-slider .banner-alignment.lamborghini-slide .banner-btn a { width: 150px; height: 44px; padding: 0 8px; font-size: 14px; line-height: 17px; }
+}
+@media (min-width: 769px) and (max-width: 820px) { .banner-section { --hero-top: 81px; } }
+
+/* small phones: two logos per row, otherwise they stack and drop below the first screen */
+@media (max-width: 391px) {
+    .banner-section .brands-section ul { gap: 12px; }
+    .banner-section .brands-section ul li { width: calc(50vw - 21px); height: 96px; }
+}
+
+/* Brand cards open upwards: the bottom edge stays put, buttons unfold with the card */
+@media (min-width: 769px) {
+    .banner-section .brands-section ul li .card-container {
+        top: auto;
+        bottom: 0;
+        height: auto;
+        min-height: 100px;
+        padding: 20px 0;
+        overflow: hidden;
+        transition: background-color .35s ease;
+    }
+    .banner-section .brands-section ul li .card-container:hover,
+    .banner-section .brands-section ul li .card-container:focus-within {
+        height: auto;
+        background-color: rgba(20, 22, 28, .82);
+    }
+    .banner-section .brands-section ul li .card-container .card-content .cards-btns,
+    .banner-section .brands-section ul li .card-container:hover .card-content .cards-btns {
+        display: block;
+        visibility: visible;
+        width: 100%;
+        margin: 0;
+        transform: none;
+        transition: none;
+    }
+    .banner-section .brands-section ul li .card-container .card-content .cards-btns a {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 0;
+        min-height: 0;
+        margin: 0;
+        padding: 0;
+        border-width: 0;
+        overflow: hidden;
+        opacity: 0;
+        white-space: nowrap;
+        transition: height .35s cubic-bezier(.22, .8, .3, 1), margin .35s cubic-bezier(.22, .8, .3, 1), opacity .25s ease, background-color .2s ease, color .2s ease;
+    }
+    .banner-section .brands-section ul li .card-container:hover .card-content .cards-btns a,
+    .banner-section .brands-section ul li .card-container:focus-within .card-content .cards-btns a {
+        height: 44px;
+        margin-top: 10px;
+        opacity: 1;
+    }
+    .banner-section .brands-section ul li .card-container:hover .card-content .cards-btns a:first-child,
+    .banner-section .brands-section ul li .card-container:focus-within .card-content .cards-btns a:first-child { margin-top: 18px; }
+}
+@media (min-width: 769px) and (max-width: 1249px) {
+    .banner-section .brands-section ul { gap: 14px; }
+    .banner-section .brands-section ul li { width: 16%; }
+    .banner-section .brands-section ul li .card-container .card-content .cards-btns { padding: 0 8px; }
+    .banner-section .brands-section ul li .card-container .card-content .cards-btns a { font-size: 14px; line-height: 17px; white-space: normal; }
+}
+@media (min-width: 769px) and (prefers-reduced-motion: reduce) {
+    .banner-section .brands-section ul li .card-container,
+    .banner-section .brands-section ul li .card-container .card-content .cards-btns a { transition: none; }
+}
+
+/* focal point per slide, matched by file name (WordPress may add -1, -scaled etc.) */
+.banner-slider-img[src*="Temerario_Spyder_slide_1920x1080"] { --focus: 50% 30%; }
+.banner-slider-img[src*="Bentley_1670x942"] { --focus: 50% 40%; }
+.banner-slider-img[src*="lastooficon_1d"] { --focus: 45% 50%; }
+.banner-slider-img[src*="Urus_SE_Performante_slide_1920x1080"] { --focus: 45% 30%; }
+.banner-slider-img[src*="Bentley_Torcal_slide_1920x1080"] { --focus: 50% 50%; }
