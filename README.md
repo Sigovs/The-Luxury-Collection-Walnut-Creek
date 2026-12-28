@@ -1,6 +1,8 @@
 # The Luxury Collection Walnut Creek: home page hero update
 
-Only the files that have to be updated on the site.
+Preview of the full home page: [desktop](https://sigovs.github.io/The-Luxury-Collection-Walnut-Creek/preview/) and [mobile](https://sigovs.github.io/The-Luxury-Collection-Walnut-Creek/preview/mobile.html).
+
+Update the site from `videos/`, `slides-desktop/`, `slides-mobile/` and `code/`. The `preview/` folder is only for the preview: do not upload it.
 
 ## Videos (`videos/`)
 | File | Where |
