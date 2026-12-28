@@ -2,6 +2,7 @@
 <html lang="en-US" class="no-js">
 <head>
 <meta name="robots" content="noindex,nofollow">
+<style>html{scrollbar-width:none}html::-webkit-scrollbar{display:none}</style>
 <script>if(top===self&&screen.width>768)location.replace('phone.html')</script>
 <script>/* preview: forms send nothing */addEventListener('submit',function(e){e.preventDefault();e.stopImmediatePropagation()},true)</script>
 	<meta charset="UTF-8">
@@ -1074,10 +1075,11 @@ src="vendor/www.facebook.com/tr"
 }
 @media (min-width: 769px) and (max-width: 820px) { .banner-section { --hero-top: 81px; } }
 
-/* small phones: two logos per row, otherwise they stack and drop below the first screen */
-@media (max-width: 391px) {
+/* phones: two logos per row, otherwise they stack on some widths */
+@media (max-width: 480px) {
     .banner-section .brands-section ul { gap: 12px; }
-    .banner-section .brands-section ul li { width: calc(50vw - 21px); height: 96px; }
+    .banner-section .brands-section .row { flex: 0 0 calc(100% + 30px); }
+    .banner-section .brands-section ul li { width: calc(50% - 6px); height: 96px; }
 }
 
 /* Brand cards open upwards: the bottom edge stays put, buttons unfold with the card */
