@@ -1,16 +1,34 @@
-# The Luxury Collection Walnut Creek: home page hero
+# The Luxury Collection Walnut Creek: home page hero update
 
-Local copy of the home page of theluxurycollectionwc.com with the updated hero slider, plus the files to apply on WordPress.
+Only the files that have to be updated on the site.
 
-| Path | What it is |
+## Videos (`videos/`)
+| File | Where |
 | --- | --- |
-| `home/index.html` | The page. Open it in a browser, no server needed. |
-| `home/local-data.js` | Inventory snapshot of 28 Dec 2026 for the local copy only. Do not upload it. |
-| `handoff/1-upload/` | Videos and slides for the WordPress media library |
-| `handoff/2-hero.css` | Slide height, logos, focal points, brand cards |
-| `handoff/3-video-slide.html` | Markup of the video slide |
-| `handoff/4-hero-slider.js` | Slider logic: the video plays to its end, then the slides rotate |
-| `handoff/5-mclaren-slide.html` | McLaren slide linked to McLaren inventory |
-| `video/` | Shot list and script that build the hero video: `build-hero.sh source.mp4 out-dir work-dir` |
+| `banner-lamborghini-urus-se-performante.mp4` | Desktop slider, slide 1. Replaces `banner-lamborghini-video.mp4` |
+| `banner-lamborghini-urus-se-performante-mobile.mp4` | Mobile slider, new slide 1 |
 
-Not in the repository: the 285 MB source video and the licensed fonts (Font Awesome Pro, Degular, Avenir).
+## Desktop slides, 1920x1080 (`slides-desktop/`)
+| File | Replaces |
+| --- | --- |
+| `Temerario_Spyder_slide_1920x1080.jpg` | `Temerario_Spyder_1670x942.jpg` |
+| `Urus_SE_Performante_slide_1920x1080.jpg` | `Urus_SE_Performante_1670x942.jpg` |
+| `Bentley_Torcal_slide_1920x1080.jpg` | `Imagery_Torcal_28MY_28MY-Torcal-in-Astral-front-3-4-dynamic-1.jpg` |
+
+## Mobile slides (`slides-mobile/`)
+| File | Replaces |
+| --- | --- |
+| `Bentley_Torcal_mobile_1290x2007.jpg` | `Imagery_Torcal_28MY_28MY-Torcal-in-Astral-front-3-4-dynamic-1.jpg` |
+
+The other slides keep their current images.
+
+## Code (`code/`)
+| File | What to do |
+| --- | --- |
+| `hero.css` | Add to the home page styles, desktop and mobile |
+| `hero-slider.js` | Replace the home slider script, desktop and mobile. The first lines say which part |
+| `video-slide-desktop.html` | Replace the video slide. The heading and button are commented out |
+| `video-slide-mobile.html` | Add as the first slide of the mobile slider |
+| `mclaren-slide-desktop.html`, `mclaren-slide-mobile.html` | Replace the McLaren slide. It now links to McLaren inventory |
+
+Upload the media to `/wp-content/uploads/` under the same file names. If WordPress puts it in another folder, update the paths in the HTML.

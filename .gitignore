@@ -1,13 +1,8 @@
+# the repository holds only what has to be updated on the site
 .DS_Store
 .claude/
-
-# client source video, 285 MB (GitHub's limit is 100 MB per file)
+/home/
+/video/
+/mobile/
+/skills-lock.json
 /Urus SE Performante Launch Video*.mp4
-
-# licensed fonts, not for redistribution; the page renders without them
-/home/vendor/pro.fontawesome.com/
-/home/wp-content/themes/aanWordpress/assets/fonts/Degular-*
-/home/wp-content/themes/aanWordpress/assets/fonts/Avenir*
-
-# 16 MB original, replaced by Bentley_Torcal_slide_1920x1080.jpg
-/home/wp-content/uploads/Imagery_Torcal_28MY*.jpg
